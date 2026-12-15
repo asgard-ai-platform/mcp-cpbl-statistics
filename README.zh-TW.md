@@ -1,5 +1,7 @@
 # MCP 中華職棒統計
 
+[English](README.md)
+
 一個中華職棒（CPBL）統計資料的 MCP 伺服器，透過 [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) 將資料查詢功能以 AI 可呼叫工具的形式對外開放。
 
 ## 功能特色
@@ -11,14 +13,56 @@
 - **Fixture 單元測試** — 使用已儲存的 HTML/JSON fixture，可離線快速執行
 - **整合測試** — 對 `cpbl.com.tw` 進行端對端即時測試，透過 `-m integration` 選擇性執行
 
-## 環境需求
+## 快速開始
 
-- Python `>=3.12`（開發環境使用 `3.14`）
-- `uv`
+環境需求：Python `>=3.12`（開發環境使用 `3.14`）。
 
-## 可用工具
+### 安裝
 
-目前這個伺服器共提供 10 個 MCP tool。
+```bash
+pip install mcp-cpbl-statistics
+```
+
+或使用 uv：
+
+```bash
+uv sync
+```
+
+### 搭配 Claude Code
+
+```bash
+claude mcp add --transport stdio cpbl-statistics -- mcp-cpbl-statistics
+```
+
+### 搭配 Claude Desktop
+
+加入 `claude_desktop_config.json`：
+
+```json
+{
+  "mcpServers": {
+    "cpbl-statistics": {
+      "command": "uv",
+      "args": ["run", "mcp-cpbl-statistics"]
+    }
+  }
+}
+```
+
+或使用 pip 安裝的版本：
+
+```json
+{
+  "mcpServers": {
+    "cpbl-statistics": {
+      "command": "mcp-cpbl-statistics"
+    }
+  }
+}
+```
+
+## 工具（10）
 
 ### 戰績
 
@@ -52,32 +96,6 @@
 | `D`  | 二軍例行賽 |
 | `E`  | 一軍季後挑戰賽 |
 | `G`  | 一軍熱身賽 |
-
-## 快速開始
-
-```bash
-# 安裝相依套件
-uv sync
-
-# 啟動伺服器（stdio 傳輸）
-uv run mcp-cpbl-statistics
-```
-
-## MCP 客戶端設定
-
-專案內附 `.mcp.json` 供本機使用：
-
-```json
-{
-  "mcpServers": {
-    "cpbl-statistics": {
-      "type": "stdio",
-      "command": "uv",
-      "args": ["run", "mcp-cpbl-statistics"]
-    }
-  }
-}
-```
 
 ## 專案結構
 
